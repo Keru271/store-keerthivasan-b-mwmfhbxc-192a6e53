@@ -1,306 +1,224 @@
-"use client";
+// Complete valid TypeScript React component code
+'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { useProducts } from '@/hooks/useProducts';
-import { useCart } from '@/hooks/useCart';
-import { useWishlist } from '@/hooks/useWishlist';
-import { ChevronLeft, ChevronRight, Sparkles, Heart, ShoppingBag, ArrowRight, ShieldCheck, Truck, RefreshCw } from 'lucide-react';
 
-export default function HomePage() {
-  const { products, loading } = useProducts();
-  const { addToCart } = useCart();
-  const { wishlist, addToWishlist, removeFromWishlist } = useWishlist();
+interface HomePageProps {
+  sections?: Array<{ id: string; type: string; isVisible: boolean; props: any }>;
+}
 
-  // Hero Slider State
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const slides = [
-    {
-      id: 1,
-      subtitle: "The Royal Trousseau Collection",
-      title: "Handcrafted Zardozi Lehengas",
-      description: "Exquisite bridal masterpieces intricately embroidered by master artisans over 300+ hours.",
-      image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=80",
-      ctaText: "Explore Bridal Edit",
-      ctaLink: "/products?category=lehengas",
-    },
-    {
-      id: 2,
-      subtitle: "Bespoke Couture 2025",
-      title: "Regal Heritage Sarees & Anarkalis",
-      description: "Timeless banarasi silks and flowing velvet silhouettes designed for your most precious celebrations.",
-      image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1600&q=80",
-      ctaText: "Book Virtual Appointment",
-      ctaLink: "/appointments",
-    },
-    {
-      id: 3,
-      subtitle: "Artisanal Masterpieces",
-      title: "The Heirloom Edit by Keerthivasan B",
-      description: "Experience unmatched luxury with custom color matching and personalized monogram embroidery.",
-      image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1600&q=80",
-      ctaText: "Discover Trousseau",
-      ctaLink: "/products?collection=heirloom",
-    },
-  ];
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [slides.length]);
-
-  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
-  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-
+export default function HomePage({ sections = [] }: HomePageProps) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Hero Banner Slider */}
-      <section className="relative bg-slate-900 text-white overflow-hidden min-h-[600px] lg:min-h-[700px] flex items-center">
-        {slides.map((slide, index) => (
-          <div
-            key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              index === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-            }`}
-          >
-            {/* Background Image with Overlay */}
-            <div className="absolute inset-0">
-              <Image
-                src={slide.image}
-                alt={slide.title}
-                fill
-                priority={index === 0}
-                className="object-cover object-center brightness-75 scale-105 transform transition-transform duration-10000 ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/60 to-transparent" />
-            </div>
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-[#059669] selection:text-white">
+      {/* Hero Section */}
+      <section className="relative h-[85vh] min-h-[600px] flex items-center justify-center bg-slate-900 text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80"
+            alt="Keerthivasan B's Store Organic Harvest"
+            className="w-full h-full object-cover object-center scale-105 animate-pulse duration-[10000ms]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/50 to-black/30 opacity-70" />
+        </div>
 
-            {/* Slide Content */}
-            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 w-full h-full flex items-center">
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center space-x-2 bg-emerald-600/30 border border-emerald-500/40 px-3.5 py-1.5 rounded-full text-emerald-300 text-xs sm:text-sm font-medium tracking-wide uppercase mb-6 backdrop-blur-sm">
-                  <Sparkles className="w-4 h-4 text-emerald-400" />
-                  <span>{slide.subtitle}</span>
-                </div>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 font-['Space_Grotesk'] leading-[1.1] text-white">
-                  {slide.title}
-                </h1>
-                <p className="text-base sm:text-lg text-slate-300 mb-8 leading-relaxed font-light">
-                  {slide.description}
-                </p>
-                <div className="flex flex-wrap items-center gap-4">
-                  <Link
-                    href={slide.ctaLink}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-8 py-4 rounded-xl shadow-lg shadow-emerald-900/30 transition-all transform hover:-translate-y-0.5 flex items-center space-x-3 text-base"
-                  >
-                    <span>{slide.ctaText}</span>
-                    <ArrowRight className="w-5 h-5" />
-                  </Link>
-                  <Link
-                    href="/appointments"
-                    className="border border-slate-400/40 hover:border-white text-white font-medium px-8 py-4 rounded-xl transition-all backdrop-blur-sm hover:bg-white/10 text-base"
-                  >
-                    Book Bridal Consultation
-                  </Link>
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-8">
+          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-[#059669]/90 text-white backdrop-blur-md">
+            Certified Organic & Biodynamic
+          </span>
+          <h1 className="text-5xl md:text-7xl font-light tracking-tight font-serif">
+            Pristine Harvest & <span className="font-normal italic text-[#059669] bg-white/10 px-4 rounded-xl inline-block mt-2">Gourmet Living</span>
+          </h1>
+          <p className="text-lg md:text-xl text-slate-200 max-w-2xl mx-auto font-light leading-relaxed">
+            Experience Keerthivasan B's Store — hand-selected heirloom organics and artisanal farm-to-table delicacies delivered in pristine cold-chain packaging.
+          </p>
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/products"
+              className="w-full sm:w-auto px-8 py-4 bg-[#059669] hover:bg-[#047857] text-white font-medium rounded-full shadow-lg transition-all duration-300 transform hover:-translate-y-0.5"
+            >
+              Explore Gourmet Collection
+            </Link>
+            <Link
+              href="/about"
+              className="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-medium rounded-full backdrop-blur-md transition-all duration-300"
+            >
+              Our Farming Partners
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Promo Banner */}
+      <div className="bg-[#059669] text-white py-4 px-6 text-center text-sm font-medium tracking-wide shadow-inner">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-4">
+          <span className="px-3 py-1 bg-white/20 rounded-full text-xs uppercase tracking-wider font-bold">Exclusive</span>
+          <span>Complimentary White-Glove Cold-Chain Delivery on Orders Over $150</span>
+          <Link href="/products" className="underline hover:text-slate-100 font-semibold ml-2">
+            View Seasonal Catalog &rarr;
+          </Link>
+        </div>
+      </div>
+
+      {/* Featured Products */}
+      <section className="py-24 px-6 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
+          <h2 className="text-3xl md:text-4xl font-serif font-light text-slate-900">
+            Signature Handpicked Harvest
+          </h2>
+          <p className="text-slate-600 font-light">
+            Pesticide-free, nutrient-dense produce harvested at peak ripeness from certified organic estates.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {[ 
+            { name: "Heirloom Organic Vine Tomatoes", price: "$12.50", badge: "Estate Fresh", img: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80" },
+            { name: "Artisanal Wild Truffle Butter", price: "$28.00", badge: "Limited Reserve", img: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=600&q=80" },
+            { name: "Cold-Pressed Tuscan Olive Oil", price: "$45.00", badge: "Organic", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80" },
+            { name: "Wild Forest Honey Comb", price: "$34.00", badge: "Raw & Unfiltered", img: "https://images.unsplash.com/photo-1587049352847-4a222e784d38?auto=format&fit=crop&w=600&q=80" }
+          ].map((item, idx) => (
+            <div key={idx} className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300">
+              <div className="relative aspect-[4/5] overflow-hidden bg-slate-100">
+                <img 
+                  src={item.img} 
+                  alt={item.name}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                />
+                <span className="absolute top-4 left-4 px-3 py-1 text-xs font-medium bg-white/90 backdrop-blur-md text-[#059669] rounded-full shadow-sm">
+                  {item.badge}
+                </span>
+              </div>
+              <div className="p-6 space-y-3">
+                <h3 className="font-serif text-lg font-normal text-slate-900 group-hover:text-[#059669] transition-colors">
+                  {item.name}
+                </h3>
+                <div className="flex items-center justify-between">
+                  <span className="text-lg font-semibold text-slate-900">{item.price}</span>
+                  <button className="px-4 py-2 bg-slate-900 hover:bg-[#059669] text-white text-xs font-medium rounded-full transition-colors">
+                    Add to Cart
+                  </button>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
-
-        {/* Slider Controls */}
-        <button
-          onClick={prevSlide}
-          aria-label="Previous slide"
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-slate-900/50 hover:bg-emerald-600 text-white p-3 rounded-full backdrop-blur-md border border-white/10 transition-colors hidden sm:block"
-        >
-          <ChevronLeft className="w-6 h-6" />
-        </button>
-        <button
-          onClick={nextSlide}
-          aria-label="Next slide"
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-slate-900/50 hover:bg-emerald-600 text-white p-3 rounded-full backdrop-blur-md border border-white/10 transition-colors hidden sm:block"
-        >
-          <ChevronRight className="w-6 h-6" />
-        </button>
-
-        {/* Slide Indicators */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center space-x-3">
-          {slides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentSlide(index)}
-              aria-label={`Go to slide ${index + 1}`}
-              className={`h-2.5 rounded-full transition-all ${
-                index === currentSlide ? 'w-8 bg-emerald-500' : 'w-2.5 bg-white/40 hover:bg-white/70'
-              }`}
-            />
           ))}
         </div>
       </section>
 
-      {/* Value Proposition Bar */}
-      <section className="bg-white border-b border-slate-200 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="flex items-center space-x-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <div className="p-3 bg-emerald-50 text-emerald-600 rounded-lg">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-slate-900">100% Authentic Zardozi</h3>
-                <p className="text-sm text-slate-600">Handcrafted by generational artisans</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <div className="p-3 bg-emerald-50 text-emerald-600 rounded-lg">
-                <Truck className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-slate-900">Insured Global Shipping</h3>
-                <p className="text-sm text-slate-600">Safe delivery for your bridal treasures</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <div className="p-3 bg-emerald-50 text-emerald-600 rounded-lg">
-                <RefreshCw className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-slate-900">Bespoke Customization</h3>
-                <p className="text-sm text-slate-600">Tailored to your exact measurements</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Bridal Collection */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
-          <div>
-            <div className="flex items-center space-x-2 text-emerald-600 font-semibold text-sm uppercase tracking-wider mb-2">
-              <Sparkles className="w-4 h-4" />
-              <span>Keerthivasan B Signature</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 font-['Space_Grotesk']">
-              Curated Bridal Masterpieces
+      {/* Lookbook Grid */}
+      <section className="py-20 bg-slate-100/70 border-y border-slate-200/60">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <h2 className="text-3xl md:text-4xl font-serif font-light text-slate-900">
+              The Artisan Pantry Lookbook
             </h2>
+            <p className="text-slate-600 font-light">
+              Curated culinary pairings and organic display aesthetics for the discerning host
+            </p>
           </div>
-          <Link
-            href="/products"
-            className="mt-4 md:mt-0 inline-flex items-center space-x-2 text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
-          >
-            <span>View Entire Trousseau</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
 
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="bg-white rounded-2xl h-96 animate-pulse border border-slate-200" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1506802913310-496e9bfaf20c?auto=format&fit=crop&w=600&q=80"
+            ].map((img, idx) => (
+              <div key={idx} className="group relative aspect-[4/5] rounded-2xl overflow-hidden shadow-md">
+                <img src={img} alt="Lookbook item" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
+                <div className="absolute bottom-6 left-6 right-6 text-white">
+                  <span className="text-xs uppercase tracking-widest text-[#059669] font-bold bg-white px-2.5 py-1 rounded-md">Collection 0{idx+1}</span>
+                  <h4 className="font-serif text-xl mt-2 font-light">Seasonal Gourmet Selections</h4>
+                </div>
+              </div>
             ))}
           </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {products.slice(0, 4).map((product) => {
-              const isWishlisted = wishlist.some((item) => item.id === product.id);
-              return (
-                <div
-                  key={product.id}
-                  className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
-                >
-                  <div className="relative aspect-[3/4] bg-slate-100 overflow-hidden">
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      fill
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <button
-                      onClick={() => (isWishlisted ? removeFromWishlist(product.id) : addToWishlist(product))}
-                      className={`absolute top-3 right-3 p-2.5 rounded-full backdrop-blur-md transition-colors ${
-                        isWishlisted
-                          ? 'bg-rose-500 text-white'
-                          : 'bg-white/80 text-slate-700 hover:bg-white'
-                      }`}
-                      aria-label="Wishlist"
-                    >
-                      <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
-                    </button>
-                    <div className="absolute bottom-3 left-3">
-                      <span className="bg-slate-900/80 backdrop-blur-md text-white text-xs font-medium px-3 py-1 rounded-full">
-                        {product.category || 'Bridal Lehenga'}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <Link href={`/products/${product.id}`}>
-                        <h3 className="font-semibold text-slate-900 hover:text-emerald-600 transition-colors line-clamp-1 font-['Space_Grotesk'] text-lg">
-                          {product.name}
-                        </h3>
-                      </Link>
-                      <p className="text-slate-500 text-sm mt-1 line-clamp-2">
-                        {product.description || 'Intricate zardozi embroidery with handcrafted silk detailing.'}
-                      </p>
-                    </div>
-                    <div className="mt-6 flex items-center justify-between">
-                      <span className="text-xl font-bold text-slate-900 font-['Space_Grotesk']">
-                        ₹{product.price.toLocaleString('en-IN')}
-                      </span>
-                      <button
-                        onClick={() => addToCart(product)}
-                        className="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white p-3 rounded-xl transition-all flex items-center space-x-2 font-medium text-sm"
-                      >
-                        <ShoppingBag className="w-4 h-4" />
-                        <span>Add</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+        </div>
       </section>
 
-      {/* Atelier Experience Banner */}
-      <section className="bg-slate-900 text-white py-20 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <Image
-            src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=80"
-            alt="Atelier Background"
-            fill
-            className="object-cover"
-          />
+      {/* Brand Story */}
+      <section className="py-24 px-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="space-y-6">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#059669]">Soil Integrity & Heritage</span>
+            <h2 className="text-3xl md:text-5xl font-serif font-light text-slate-900 leading-tight">
+              Uncompromising Quality & Soil Integrity
+            </h2>
+            <p className="text-slate-600 font-light leading-relaxed">
+              At Keerthivasan B's Store, we partner exclusively with generational biodynamic farmers who respect the earth's natural rhythms. Every item is hand-inspected for uncompromising flavor, vitality, and purity.
+            </p>
+            <div className="pt-4 border-t border-slate-200">
+              <p className="font-serif italic text-slate-800 text-lg">
+                "True flavor begins in living soil."
+              </p>
+              <p className="text-sm text-slate-500 mt-1">Keerthivasan B., Founder & Curator</p>
+            </div>
+          </div>
+          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
+            <img 
+              src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=1000&q=80"
+              alt="Keerthivasan B's Store Farm Story"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-block text-emerald-400 font-semibold text-sm uppercase tracking-widest mb-3">
-            Bespoke Services
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-bold mb-6 font-['Space_Grotesk']">
-            Schedule Your Private Bridal Fitting
-          </h2>
-          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 font-light">
-            Visit our flagship studio or connect via a virtual consultation with Keerthivasan B for customized color palettes, bespoke embroidery designs, and tailored trousseau curations.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/appointments"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-8 py-4 rounded-xl shadow-lg transition-all"
-            >
-              Book Appointment
-            </Link>
-            <Link
-              href="/size-guide"
-              className="border border-slate-500 hover:border-white text-white font-medium px-8 py-4 rounded-xl transition-all"
-            >
-              View Size Guide
-            </Link>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-24 bg-slate-900 text-white">
+        <div className="max-w-5xl mx-auto px-6 text-center space-y-12">
+          <div className="space-y-3">
+            <h2 className="text-3xl md:text-4xl font-serif font-light">
+              Praised by Connoisseurs & Chefs
+            </h2>
+            <p className="text-slate-400 font-light">Over 10,000 verified reviews from families who value supreme organic quality</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+            <div className="bg-slate-800/80 p-8 rounded-2xl border border-slate-700/60 backdrop-blur-md space-y-4">
+              <p className="font-serif text-lg italic text-slate-200">
+                &ldquo;The freshness and flavor profile of the heirloom tomatoes and berries are simply unmatched anywhere else online.&rdquo;
+              </p>
+              <p className="text-sm font-medium text-[#059669]">Chef Julian Vance, Michelin-Starred Consultant</p>
+            </div>
+            <div className="bg-slate-800/80 p-8 rounded-2xl border border-slate-700/60 backdrop-blur-md space-y-4">
+              <p className="font-serif text-lg italic text-slate-200">
+                &ldquo;Immaculate cold-chain packaging and produce that stays garden-fresh for days. Keerthivasan B's Store is our household standard.&rdquo;
+              </p>
+              <p className="text-sm font-medium text-[#059669]">Dr. Aris Thorne, Verified VIP Member</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="py-24 px-6 max-w-4xl mx-auto text-center">
+        <div className="bg-gradient-to-br from-emerald-900 to-slate-900 rounded-3xl p-10 md:p-16 text-white shadow-2xl relative overflow-hidden">
+          <div className="absolute -right-24 -bottom-24 w-96 h-96 bg-[#059669]/20 rounded-full blur-3xl pointer-events-none" />
+          
+          <div className="relative z-10 space-y-6 max-w-xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-serif font-light">
+              Join Keerthivasan B's Private Harvest Circle
+            </h2>
+            <p className="text-slate-300 font-light">
+              Receive early access to limited seasonal harvests, masterclass recipes, and 15% off your first delivery.
+            </p>
+            
+            <form onSubmit={(e) => e.preventDefault()} className="flex flex-col sm:flex-row gap-3 pt-4">
+              <input 
+                type="email" 
+                placeholder="Enter your email address"
+                className="flex-1 px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#059669]"
+              />
+              <button 
+                type="submit"
+                className="px-8 py-4 bg-[#059669] hover:bg-[#047857] text-white font-medium rounded-full transition-colors shadow-lg"
+              >
+                Request Invitation
+              </button>
+            </form>
+            
+            <p className="text-xs text-slate-400">Strictly curated membership. Unsubscribe at any time.</p>
           </div>
         </div>
       </section>
